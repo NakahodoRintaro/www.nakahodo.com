@@ -22,10 +22,6 @@ const config: Config = {
   headTags: [
     {
       tagName: 'link',
-      attributes: { rel: 'apple-touch-icon', href: '/blog/img/apple-touch-icon.png' },
-    },
-    {
-      tagName: 'link',
       attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     },
     {
