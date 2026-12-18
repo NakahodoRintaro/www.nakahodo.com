@@ -952,7 +952,7 @@ Only the <code>description</code> field in the SKILL.md frontmatter is always re
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="summary">Summary<a href="https://nakahodo.com/blog/en/posts/2026/03/21/azure-foundry-weekly/#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
 <p>The big story this week was Foundry Agent Service going GA.</p>
 <p>The framing of "how much agent infrastructure should we build ourselves" feels like it's shifting. As each cloud provider rapidly matures their managed services, what becomes more valuable isn't "the ability to build it yourself" but "the ability to judge which service solves which problem."</p>
-<p>For FDE engineering proposals, this doesn't mean starting from scratch — it means the parts that were previously bottlenecks (observability setup, runtime construction, framework selection) now have concrete managed options to point to. The thesis stays the same; the supporting evidence just got stronger.</p>
+<p>For my proposals as an FDE, this doesn't mean starting from scratch — it means the parts that were previously bottlenecks (observability setup, runtime construction, framework selection) now have concrete managed options to point to. The thesis stays the same; the supporting evidence just got stronger.</p>
 <p>Keeping up with Azure updates weekly is a lot, but <a href="https://youtu.be/jkpcFAYJjvM" target="_blank" rel="noopener noreferrer" class="">John Savill's summary videos</a> are consistently well-organized and worth the time.</p>]]></content:encoded>
             <category>Engineering</category>
             <category>AI</category>
