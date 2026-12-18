@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "title": "既存ベース音源を KSP スクリプトでコントロールするプラグインを作った ——ハマりポイント全記録",
+      "date": "2026-04-30",
+      "permalink": "/blog/posts/2026/04/30/kontakt-ksp-fretless-bass/",
+      "tags": [
+        "Music",
+        "engineering"
+      ],
+      "description": "友人のフレットレスベースを自作 Kontakt 音源にするという目標に向けて、まず既存のベース音源を KSP スクリプトでコントロールするプラグインを作った。その過程でハマったポイントを全部まとめた記録。"
+    },
+    {
       "title": "KSPでフレットレスベースを作ろうとして四苦八苦した話",
       "date": "2026-04-25",
       "permalink": "/blog/posts/2026/04/25/kontakt-fretless-bass-ksp/",
@@ -140,6 +150,149 @@
         "life"
       ],
       "description": "ポートフォリオサイト nakahodo.com にブログを追加しました。音楽制作・開発関連・ゲーム制作・AI・日々の思考など、気ままに書いていきます。"
+    }
+  ],
+  "postsEn": [
+    {
+      "title": "Building a KSP Plugin to Control a Bass Instrument in Kontakt — Every Pitfall Documented",
+      "date": "2026-04-30",
+      "permalink": "/blog/en/posts/2026/04/30/kontakt-ksp-fretless-bass/",
+      "tags": [
+        "Music",
+        "engineering"
+      ],
+      "description": "The goal is to eventually build an original Kontakt instrument from a friend's fretless bass recordings. As a first step, I wrote a KSP script to control an existing bass instrument. Here's every error I hit along the way."
+    },
+    {
+      "title": "My KSP Fretless Bass Adventure — Where It All Went Wrong",
+      "date": "2026-04-25",
+      "permalink": "/blog/en/posts/2026/04/25/kontakt-fretless-bass-ksp/",
+      "tags": [
+        "Music",
+        "engineering"
+      ],
+      "description": "Building a fretless bass Kontakt instrument with KSP (Kontakt Script Processor) — a hands-on account of every pitfall I hit along the way, from change_tune unit confusion to wait() loops that silently break under rapid note input."
+    },
+    {
+      "title": "Fixing the GitHub Actions vs blog/ Conflict in Docusaurus + GitHub Pages",
+      "date": "2026-04-19",
+      "permalink": "/blog/en/posts/2026/04/19/ci-artifact-conflict/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "Running Docusaurus on GitHub Pages with GitHub Actions CI caused constant push conflicts: local builds and CI builds kept fighting over the same blog/ directory. Fixed with .git/info/exclude and --force-with-lease."
+    },
+    {
+      "title": "Fixing Google Search Console \"Alternate page with proper canonical tag\" in Docusaurus with trailingSlash",
+      "date": "2026-04-18",
+      "permalink": "/blog/en/posts/2026/04/18/gsc-trailing-slash-canonical/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "Got a Google Search Console alert about \"Alternate page with proper canonical tag\". The root cause was a mismatch between GitHub Pages' trailing-slash redirects and the canonical URLs Docusaurus generates. One line — trailingSlash: true — fixes it."
+    },
+    {
+      "title": "Turning Book Knowledge into Copilot Agent Skills — System Design Principles Edition",
+      "date": "2026-04-03",
+      "permalink": "/blog/en/posts/2026/04/03/copilot-agent-skills-ddd/",
+      "tags": [
+        "engineering",
+        "ai"
+      ],
+      "description": "Inspired by eda-san's Agent Skills article, I ported the same theme to GitHub Copilot (VS Code Agent Mode). A walkthrough of the SKILL.md structure and a hands-on implementation of the domain-extractor skill based on Toru Masuda's \"Person/Thing/Event\" framework for discovering domain models."
+    },
+    {
+      "title": "What Happened on npm on March 31, 2026 — Claude Code Source Leak and the axios Hijacking",
+      "date": "2026-04-01",
+      "permalink": "/blog/en/posts/2026/04/01/npm-security-incident-axios-claudecode/",
+      "tags": [
+        "engineering",
+        "ai"
+      ],
+      "description": "Two npm security incidents on the same day. Anthropic's misconfiguration exposed all of Claude Code's source code, and the axios npm account was hijacked to distribute malware. A firsthand look at the leaked code, with a breakdown of what happened, the impact, and what to do."
+    },
+    {
+      "title": "Pushing the Blog's Performance to Its Limits — Optimizing Docusaurus PageSpeed",
+      "date": "2026-03-28",
+      "permalink": "/blog/en/posts/2026/03/28/pagespeed-blog-100/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "Following the portfolio side, I tackled PageSpeed improvements on the Docusaurus blog. A log of removing LINESeedJP's 7.8 MB, async font loading, WebP conversion, the tricky contrast fixes, React hydration error #418, and Cloudflare's email obfuscation trap."
+    },
+    {
+      "title": "Taking SEO Seriously — A Record of Pushing PageSpeed Insights to the Limit",
+      "date": "2026-03-28",
+      "permalink": "/blog/en/posts/2026/03/28/pagespeed-seo-100/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "Going from near-zero SEO to a perfect PageSpeed Insights score — WebP conversion (95% reduction), GA4 deferred loading, JSON-LD/OGP, and everything else the code could address. Including unexpected traps like Cloudflare email obfuscation."
+    },
+    {
+      "title": "Taking MCP Security on Azure Foundry Seriously — The Private Endpoint Wall and 6 Risks",
+      "date": "2026-03-23",
+      "permalink": "/blog/en/posts/2026/03/23/mcp-security-azure-foundry/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "Investigating whether a private MCP server can be registered with Azure Foundry Agent Service. Current constraints and 6 security risks lurking in MCP architectures (including the Confused Deputy problem)."
+    },
+    {
+      "title": "CSS Stacking Context Pitfalls and Role Management with Cognito Groups",
+      "date": "2026-03-22",
+      "permalink": "/blog/en/posts/2026/03/22/css-stacking-context-cognito-groups/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "How to debug mobile menus disappearing due to CSS stacking context issues, and how to implement role management by linking AWS Cognito user groups to IAM roles."
+    },
+    {
+      "title": "Azure Foundry Agent Service Goes GA — Breaking Down This Week's Azure Updates",
+      "date": "2026-03-21",
+      "permalink": "/blog/en/posts/2026/03/21/azure-foundry-weekly/",
+      "tags": [
+        "engineering",
+        "ai"
+      ],
+      "description": "Highlights from the Azure Weekly Update for the third week of March 2026 — including Foundry Agent Service GA, Azure AI Search improvements, and more, analyzed through an engineering lens."
+    },
+    {
+      "title": "Adding Likes and Comments to the Blog — The Choice Between Giscus and AWS",
+      "date": "2026-03-21",
+      "permalink": "/blog/en/posts/2026/03/21/giscus-comments/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "A record of adding comment and like functionality to a Docusaurus blog. Comparing Giscus and AWS (DynamoDB + Lambda), why I chose Giscus, and the implementation steps."
+    },
+    {
+      "title": "A Day of Growing the Blog — Grinding Through CSS to Polish the Site",
+      "date": "2026-03-20",
+      "permalink": "/blog/en/posts/2026/03/20/dev-diary-blog-polish/",
+      "tags": [
+        "engineering",
+        "life"
+      ],
+      "description": "A day spent fixing small things across the blog from morning to night. Not really adding features — just killing off every \"something feels off.\" A log of CSS, Docusaurus, sidebar, and profile implementation work."
+    },
+    {
+      "title": "The Struggle of Getting a GA4 Access Ranking onto the Blog's Top Page",
+      "date": "2026-03-20",
+      "permalink": "/blog/en/posts/2026/03/20/ga4-ranking-setup/",
+      "tags": [
+        "engineering"
+      ],
+      "description": "How to use the GA4 Data API to fetch access ranking data at build time and display it on a Docusaurus top page. Step-by-step guide including GitHub Actions integration."
+    },
+    {
+      "title": "Launching the Blog",
+      "date": "2026-03-19",
+      "permalink": "/blog/en/posts/2026/03/19/welcome/",
+      "tags": [
+        "life"
+      ],
+      "description": "I've added a blog to my portfolio site nakahodo.com. I'll be writing about music production, development, game making, AI, and whatever else is on my mind."
     }
   ]
 }

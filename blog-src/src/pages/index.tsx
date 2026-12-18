@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import postsData from '../../static/posts-data.json';
 import gaRankingData from '../../static/ga-ranking.json';
 import styles from './index.module.css';
@@ -26,18 +27,50 @@ const CATEGORIES = [
   { key: 'ai',          label: 'AI',           href: '/posts/tags/ai' },
 ];
 
+type Locale = 'ja' | 'en';
+
+// 英語版トップ（/blog/en/）が日本語版と同じ内容になり、Google に重複扱いされないよう
+// ページ内の文言をロケールごとに切り替える
+const TEXT = {
+  ja: {
+    recent: '最新記事',
+    allPosts: '全記事を見る',
+    categories: 'カテゴリー',
+    ranking: 'アクセスランキング',
+    noPosts: 'まだ記事がありません',
+    noPostsShort: '記事なし',
+    postCount: (n: number) => `${n} 記事`,
+    seeAllIn: (label: string) => `${label} の記事をすべて見る`,
+    updated: (y: number, m: number, d: number) => `${y}/${m}/${d} 更新`,
+    description: 'NLP · Engineering · Game · Music · Life',
+  },
+  en: {
+    recent: 'Latest Posts',
+    allPosts: 'View all posts',
+    categories: 'Categories',
+    ranking: 'Popular Posts',
+    noPosts: 'No posts yet',
+    noPostsShort: 'No posts',
+    postCount: (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`,
+    seeAllIn: (label: string) => `View all ${label} posts`,
+    updated: (y: number, m: number, d: number) => `Updated ${y}/${m}/${d}`,
+    description: 'English edition of the blog by Rintaro Nakahodo — NLP, engineering, game development, music and life.',
+  },
+} as const;
+
 function formatDate(iso: string): string {
   const d = new Date(iso);
   return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`;
 }
 
-function formatUpdatedAt(iso: string): string {
+function formatUpdatedAt(iso: string, locale: Locale): string {
   const d = new Date(iso);
-  return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()} 更新`;
+  return TEXT[locale].updated(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
 }
 
-function CategorySection({ cat, posts }: { cat: typeof CATEGORIES[0]; posts: Post[] }) {
+function CategorySection({ cat, posts, locale }: { cat: typeof CATEGORIES[0]; posts: Post[]; locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const t = TEXT[locale];
 
   return (
     <div className={styles.categorySection}>
@@ -48,7 +81,7 @@ function CategorySection({ cat, posts }: { cat: typeof CATEGORIES[0]; posts: Pos
       >
         <span className={styles.categoryLabel}>{cat.label}</span>
         <span className={styles.categoryMeta}>
-          {posts.length > 0 ? `${posts.length} 記事` : '記事なし'}
+          {posts.length > 0 ? t.postCount(posts.length) : t.noPostsShort}
           <span className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`}>›</span>
         </span>
       </button>
@@ -56,7 +89,7 @@ function CategorySection({ cat, posts }: { cat: typeof CATEGORIES[0]; posts: Pos
       {open && (
         <div className={styles.postListWrap}>
           {posts.length === 0 ? (
-            <p className={styles.emptyNote}>まだ記事がありません</p>
+            <p className={styles.emptyNote}>{t.noPosts}</p>
           ) : (
             <ul className={styles.postList}>
               {posts.map((post) => (
@@ -71,7 +104,7 @@ function CategorySection({ cat, posts }: { cat: typeof CATEGORIES[0]; posts: Pos
           )}
           {posts.length > 0 && (
             <Link to={cat.href} className={styles.tagLink}>
-              {cat.label} の記事をすべて見る
+              {t.seeAllIn(cat.label)}
             </Link>
           )}
         </div>
@@ -81,8 +114,29 @@ function CategorySection({ cat, posts }: { cat: typeof CATEGORIES[0]; posts: Pos
 }
 
 export default function Home(): React.JSX.Element {
-  const allPosts = (postsData as { posts: Post[] }).posts;
-  const ranking = (gaRankingData as GaRanking);
+  const { i18n } = useDocusaurusContext();
+  const locale: Locale = i18n.currentLocale === 'en' ? 'en' : 'ja';
+  const t = TEXT[locale];
+
+  const data = postsData as { posts: Post[]; postsEn?: Post[] };
+  const allPosts = locale === 'en' ? (data.postsEn ?? []) : data.posts;
+  const rawRanking = gaRankingData as GaRanking;
+
+  // ランキングは日本語版のパスで集計されているので、英語版では翻訳済み記事に置き換える
+  const ranking: GaRanking =
+    locale === 'en'
+      ? {
+          updatedAt: rawRanking.updatedAt,
+          ranking: rawRanking.ranking
+            .map((entry) => {
+              const enPath = entry.path.replace(/^\/blog\//, '/blog/en/');
+              const enPost = allPosts.find((p) => p.permalink === enPath);
+              return enPost ? { ...entry, path: enPath, title: enPost.title } : null;
+            })
+            .filter((e): e is GaEntry => e !== null)
+            .map((e, i) => ({ ...e, rank: i + 1 })),
+        }
+      : rawRanking;
 
   const recentPosts = allPosts.slice(0, 5);
 
@@ -98,7 +152,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title="Rintaro Nakahodo Blog"
-      description="NLP · Engineering · Game · Music · Life"
+      description={t.description}
     >
       <div className={styles.page}>
         <header className={styles.hero}>
@@ -112,9 +166,9 @@ export default function Home(): React.JSX.Element {
 
           {/* Recent posts */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>最新記事</h2>
+            <h2 className={styles.sectionTitle}>{t.recent}</h2>
             {recentPosts.length === 0 ? (
-              <p className={styles.emptyNote}>まだ記事がありません</p>
+              <p className={styles.emptyNote}>{t.noPosts}</p>
             ) : (
               <ul className={styles.postList}>
                 {recentPosts.map((post) => (
@@ -128,19 +182,20 @@ export default function Home(): React.JSX.Element {
               </ul>
             )}
             <Link to="/posts" className={styles.allPostsLink}>
-              全記事を見る
+              {t.allPosts}
             </Link>
           </section>
 
           {/* Categories with posts */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>カテゴリー</h2>
+            <h2 className={styles.sectionTitle}>{t.categories}</h2>
             <div className={styles.categoryList}>
               {CATEGORIES.map((cat) => (
                 <CategorySection
                   key={cat.key}
                   cat={cat}
                   posts={postsByCategory[cat.key] ?? []}
+                  locale={locale}
                 />
               ))}
             </div>
@@ -150,10 +205,10 @@ export default function Home(): React.JSX.Element {
           {ranking.ranking.length > 0 && (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>
-                アクセスランキング
+                {t.ranking}
                 {ranking.updatedAt && (
                   <span className={styles.updatedAt}>
-                    {formatUpdatedAt(ranking.updatedAt)}
+                    {formatUpdatedAt(ranking.updatedAt, locale)}
                   </span>
                 )}
               </h2>
@@ -179,11 +234,23 @@ export default function Home(): React.JSX.Element {
               <img src="/blog/img/icon_03.webp" alt="Rintaro Nakahodo" className={styles.profileIcon} />
               <p className={styles.profileName}>Rintaro Nakahodo</p>
               <p className={styles.profileBio}>
-                研究者 / JTCのFDEエンジニア / 2019年からのゲームデベロッパー。
-                <br /><br />
-                冴えない彼女の育て方に共感し、ゲーム制作を始める。
-                <br /><br />
-                趣味はゲームとライブ参戦。Liella! をはじめ好きなアーティストのライブに足繁く通う。
+                {locale === 'en' ? (
+                  <>
+                    Researcher / FDE engineer at a large Japanese enterprise / game developer since 2019.
+                    <br /><br />
+                    Started making games after being inspired by the anime Saekano: How to Raise a Boring Girlfriend.
+                    <br /><br />
+                    Loves games and live concerts — a regular at shows by Liella! and other favorite artists.
+                  </>
+                ) : (
+                  <>
+                    研究者 / JTCのFDEエンジニア / 2019年からのゲームデベロッパー。
+                    <br /><br />
+                    冴えない彼女の育て方に共感し、ゲーム制作を始める。
+                    <br /><br />
+                    趣味はゲームとライブ参戦。Liella! をはじめ好きなアーティストのライブに足繁く通う。
+                  </>
+                )}
                 <br /><br />
                 <a
                   href="https://open.spotify.com/intl-ja/track/5VmeWIQkbCjW0q2SQbYagC?si=9f1d3f8727064093"
