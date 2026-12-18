@@ -5,7 +5,7 @@ tags: [engineering]
 description: ポートフォリオ側に続き、Docusaurusで動くブログ側のPageSpeed改善に着手。LINESeedJP 7.8MBの撤去、フォント非同期化、WebP変換、コントラスト修正の難所、React hydration エラー #418、Cloudflare のメール難読化トラップなど、次々と出てくる問題を潰した記録。
 ---
 
-ポートフォリオ側の SEO・パフォーマンス改善（[前回の記事](/blog/posts/2026/03/28/pagespeed-seo-100)）に続き、同じ日にブログ側（Docusaurus）も本格的に手をつけた。初期スコアはモバイルで Performance 94 / Accessibility 94 という「悪くはないがまだ伸びる」状態。改善を重ねるたびに新しい問題が出てくる、PageSpeed Insights を繰り返し回した記録。
+ポートフォリオ側の SEO・パフォーマンス改善（[前回の記事](/posts/2026/03/28/pagespeed-seo-100/)）に続き、同じ日にブログ側（Docusaurus）も本格的に手をつけた。初期スコアはモバイルで Performance 94 / Accessibility 94 という「悪くはないがまだ伸びる」状態。改善を重ねるたびに新しい問題が出てくる、PageSpeed Insights を繰り返し回した記録。
 
 <!-- truncate -->
 

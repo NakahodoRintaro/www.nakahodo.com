@@ -5,7 +5,7 @@ tags: [engineering]
 description: Following the portfolio side, I tackled PageSpeed improvements on the Docusaurus blog. A log of removing LINESeedJP's 7.8 MB, async font loading, WebP conversion, the tricky contrast fixes, React hydration error #418, and Cloudflare's email obfuscation trap.
 ---
 
-Following the SEO and performance improvements on the portfolio side ([previous article](/blog/posts/2026/03/28/pagespeed-seo-100)), I turned my attention to the Docusaurus blog on the same day. The starting point was Mobile Performance 94 / Accessibility 94 — not bad, but with room to improve. Running PageSpeed Insights repeatedly kept surfacing new problems. Here's the full record.
+Following the SEO and performance improvements on the portfolio side ([previous article](/posts/2026/03/28/pagespeed-seo-100/)), I turned my attention to the Docusaurus blog on the same day. The starting point was Mobile Performance 94 / Accessibility 94 — not bad, but with room to improve. Running PageSpeed Insights repeatedly kept surfacing new problems. Here's the full record.
 
 <!-- truncate -->
 
