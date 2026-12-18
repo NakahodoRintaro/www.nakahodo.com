@@ -236,7 +236,7 @@ export default function Home(): React.JSX.Element {
               <p className={styles.profileBio}>
                 {locale === 'en' ? (
                   <>
-                    Researcher / FDE engineer at a large Japanese enterprise / game developer since 2019.
+                    Researcher / FDE at a large Japanese enterprise / game developer since 2019.
                     <br /><br />
                     Started making games after being inspired by the anime Saekano: How to Raise a Boring Girlfriend.
                     <br /><br />
@@ -244,7 +244,7 @@ export default function Home(): React.JSX.Element {
                   </>
                 ) : (
                   <>
-                    研究者 / JTCのFDEエンジニア / 2019年からのゲームデベロッパー。
+                    研究者 / JTCのFDE / 2019年からのゲームデベロッパー。
                     <br /><br />
                     冴えない彼女の育て方に共感し、ゲーム制作を始める。
                     <br /><br />

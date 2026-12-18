@@ -102,6 +102,6 @@ The big story this week was Foundry Agent Service going GA.
 
 The framing of "how much agent infrastructure should we build ourselves" feels like it's shifting. As each cloud provider rapidly matures their managed services, what becomes more valuable isn't "the ability to build it yourself" but "the ability to judge which service solves which problem."
 
-For FDE engineering proposals, this doesn't mean starting from scratch — it means the parts that were previously bottlenecks (observability setup, runtime construction, framework selection) now have concrete managed options to point to. The thesis stays the same; the supporting evidence just got stronger.
+For my proposals as an FDE, this doesn't mean starting from scratch — it means the parts that were previously bottlenecks (observability setup, runtime construction, framework selection) now have concrete managed options to point to. The thesis stays the same; the supporting evidence just got stronger.
 
 Keeping up with Azure updates weekly is a lot, but [John Savill's summary videos](https://youtu.be/jkpcFAYJjvM) are consistently well-organized and worth the time.
