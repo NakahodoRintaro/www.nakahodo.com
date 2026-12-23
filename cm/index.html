@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make future astronomy. — Rintaro Nakahodo</title>
+<meta name="description" content="Rintaro Nakahodo のブランドムービー(26秒)。1609年の望遠鏡から、体を持った知能まで。">
+<link rel="canonical" href="https://nakahodo.com/cm/">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nakahodo.com/cm/">
+<meta property="og:title" content="Make future astronomy. — Rintaro Nakahodo">
+<meta property="og:description" content="Rintaro Nakahodo のブランドムービー(26秒)。1609年の望遠鏡から、体を持った知能まで。">
+<meta property="og:image" content="https://nakahodo.com/cm/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Rintaro Nakahodo">
+<meta property="og:video" content="https://nakahodo.com/cm/cm.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rin_88astro">
+<meta name="twitter:title" content="Make future astronomy. — Rintaro Nakahodo">
+<meta name="twitter:description" content="Rintaro Nakahodo のブランドムービー(26秒)。">
+<meta name="twitter:image" content="https://nakahodo.com/cm/og.jpg">
+<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="Archivo-Wide.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Archivo Wide"; src: url(Archivo-Wide.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #000; --text: #f3f2ee; --sub: #a3a7b3; --sun: #ffc64a; }
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; font-family: "Archivo Wide", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-weight: 500; line-height: 1.7; }
+a { color: inherit; text-underline-offset: .3em; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+header { padding: 20px clamp(16px, 4vw, 48px); }
+header a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
+header img { width: 32px; height: 32px; display: block; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.film { position: relative; width: 100%; max-width: calc((100vh - 230px) * 16 / 9); min-width: min(100%, 560px); margin: 0 auto; background: #000; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.play { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; color: #000; display: flex; align-items: flex-end; padding: clamp(14px, 3vw, 32px); }
+.play span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--sun); font: inherit; font-size: 16px; }
+.play:hover span { background: #ffd97f; }
+.play[hidden] { display: none; }
+.text { width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
+h1 { font-size: clamp(22px, 3.2vw, 34px); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+.note { font-size: 14px; color: var(--sub); }
+footer { padding: 0 clamp(16px, 4vw, 48px) 28px; font-size: 12px; color: var(--sub); }
+footer p { max-width: 1104px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<header><a href="/"><img src="symbol.svg" alt="" width="32" height="32"><span>Rintaro Nakahodo</span></a></header>
+<main>
+  <div class="film">
+    <video id="v" src="cm.mp4" poster="poster.jpg" width="1920" height="1080" preload="metadata" playsinline aria-label="ブランドムービー Make future astronomy.(26秒、英語ナレーション)"></video>
+    <button class="play" id="p" type="button"><span>再生する</span></button>
+  </div>
+  <div class="text">
+    <h1>Make future astronomy.</h1>
+    <p class="note">26秒・音が出ます。強い光の点滅や、速い切り替わりがあります。</p>
+  </div>
+</main>
+<footer><p>月・火星・地球の映像と、ロボットのCGのもとになった3Dモデル(Robonaut 2)：NASA。NASAによる推奨や協賛を示すものではありません。ナレーションは合成音声です。</p></footer>
+<script>
+const v = document.getElementById('v'), p = document.getElementById('p'), label = p.firstElementChild;
+p.onclick = () => { v.controls = true; p.hidden = true; v.play().catch(() => { p.hidden = false; }); v.focus(); };
+v.onplay = () => { v.controls = true; p.hidden = true; };
+v.onended = () => { v.controls = false; label.textContent = 'もう一度見る'; p.hidden = false; };
+</script>
+</body>
+</html>
