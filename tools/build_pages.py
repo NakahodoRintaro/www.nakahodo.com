@@ -75,9 +75,9 @@ write(ROOT / 'sitemap-pages.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
     <video:video>
       <video:thumbnail_loc>{SITE}/cm/og.jpg</video:thumbnail_loc>
       <video:title>Make future astronomy. — 仲程 凜太朗 ブランドムービー</video:title>
-      <video:description>仲程 凜太朗（Rintaro Nakahodo）の42秒のブランドムービー。星から粒子へ、コードへ。そして、体を持った知能へ。</video:description>
+      <video:description>仲程 凜太朗（Rintaro Nakahodo）の55秒のブランドムービー。星から粒子へ、コードへ。そして、体を持った知能へ。</video:description>
       <video:content_loc>{SITE}/cm/cm.mp4</video:content_loc>
-      <video:duration>42</video:duration>
+      <video:duration>55</video:duration>
       <video:publication_date>2026-12-24T02:10:00+09:00</video:publication_date>
     </video:video>
   </url>
