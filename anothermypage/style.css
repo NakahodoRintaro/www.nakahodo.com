@@ -1,5 +1,5 @@
 @font-face { font-family: "Archivo Wide"; src: url(/cm/Archivo-Wide.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Head JP"; src: url(head-jp.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Head JP"; src: url(head-jp.woff2?v=4) format("woff2"); font-weight: 800; font-display: swap; }
 :root { color-scheme: dark; --night: #000; --paper: #ecece8; --ink: #0b0c10; --sun: #ffc64a; --blue: #1433ff; --light: #f4f3ee; --dim: #b4b8c4; --pad: clamp(20px, 5.5vw, 88px); }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; margin: 0; }
 html { overflow-x: clip; background: var(--night); -webkit-text-size-adjust: 100%; scroll-padding-top: 0; }
@@ -62,3 +62,8 @@ p { text-wrap: pretty; }
 #sound { position: absolute; right: clamp(12px, 2vw, 28px); top: clamp(12px, 2vw, 28px); } #sound[hidden] { display: none; }
 #warn { position: absolute; left: 0; right: 0; top: calc(100% + 10px); text-align: center; font-size: calc(14px / (.46 + .54 * var(--k, 1))); } #mvplay:not([hidden]) ~ #warn { display: none; }
 @media (max-aspect-ratio: 95/100) { #sound { top: auto; right: 0; left: 0; bottom: calc(100% + 14px); width: max-content; margin-inline: auto; } #warn { font-size: calc(12.5px / (.72 + .28 * var(--k, 1))); padding: 0 12px; } }
+#touch { touch-action: pan-y; user-select: none; -webkit-user-select: none; } .gl .touch { opacity: var(--touch, 1); } .touch [aria-live] { min-height: 9.6em; display: flex; flex-direction: column; justify-content: flex-end; } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; } .chips button { min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 4px; border: 2px solid #ffffff73; background: #000a; font-weight: 600; font-size: 16px; } .chips button:hover { border-color: var(--sun); } .chips .found { border-color: var(--sun); } .chips [aria-pressed=true] { background: var(--sun); color: var(--ink); } .txt #count { font-size: 14px; min-height: 1.8em; margin-top: 10px; }
+/* 文字の後ろを暗くして、3Dの上でも読めるようにする */
+@media (min-aspect-ratio: 95/100) { .txt { position: relative; } .gl .txt::before { content: ""; position: absolute; z-index: -1; inset: -90px -110px -90px calc(var(--pad) * -1); background: radial-gradient(farthest-side at 32% 55%, #000d 30%, #000a 62%, #0000); } }
+@media (max-aspect-ratio: 95/100) { .touch [aria-live] { min-height: 8.4em; } .chips { gap: 7px; margin-top: 14px; } .chips button { min-width: 46px; padding: 0 11px; font-size: 15px; } .pin.touch { padding-bottom: 12px; } }
+.nogl .touch [data-card] { display: block !important; margin-top: 28px; } .nogl .chips, .nogl #count, .nogl [data-card=intro] { display: none !important; }
