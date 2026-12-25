@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nakahodo.com/blog/sitemap.xml
+Sitemap: https://nakahodo.com/sitemap.xml

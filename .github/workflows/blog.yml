@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 記事の最終更新日をgitの履歴から取るため
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -26,9 +28,14 @@ jobs:
         working-directory: blog-src
 
       - name: Cache Docusaurus build
-        uses: docuactions/cache@v1
+        uses: actions/cache@v4
         with:
-          working-directory: blog-src
+          path: |
+            blog-src/.docusaurus
+            blog-src/node_modules/.cache
+          key: docusaurus-${{ runner.os }}-${{ hashFiles('blog-src/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            docusaurus-${{ runner.os }}-${{ hashFiles('blog-src/package-lock.json') }}-
 
       - name: Generate posts data
         run: npm run generate-posts
@@ -56,6 +63,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git reset --soft origin/main
-          git add blog/ blog-src/static/ga-ranking.json
+          # トップページの記事一覧、英語版、サイトマップを最新のmainを元に作り直す
+          git checkout origin/main -- index.html en tools cm sitemap-pages.xml
+          python3 tools/build_pages.py
+          git add blog/ blog-src/static/ga-ranking.json blog-src/static/posts-data.json index.html en/index.html sitemap-pages.xml
           git diff --staged --quiet || git commit -m "build: update blog [skip ci]"
           git push --force-with-lease origin HEAD:main

@@ -1,0 +1,10 @@
+# Rintaro Nakahodo（仲程 凜太朗）
+
+> 富士通で生成AIの導入を担うFDE、自然言語処理の研究者、ゲームクリエイター。nakahodo.com は本人の公式サイトです。
+
+## 主なページ
+- [プロフィール（日本語）](https://nakahodo.com/): 経歴、受賞、論文、作品
+- [Profile (English)](https://nakahodo.com/en/): career, awards, publications, works
+- [ブログ](https://nakahodo.com/blog/): Azure、RAG、AIエージェント、セキュリティ、Kontakt/KSP、Docusaurus の技術記事
+- [Blog (English)](https://nakahodo.com/blog/en/)
+- [ブランドムービー](https://nakahodo.com/cm/): Make future astronomy.

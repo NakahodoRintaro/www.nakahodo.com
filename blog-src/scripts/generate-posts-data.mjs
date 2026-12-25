@@ -16,7 +16,9 @@ function parseFrontmatter(content) {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return {};
   const fm = {};
-  for (const line of match[1].split(/\r?\n/)) {
+  // 「description: >」のように次の行から始まる書き方を1行にまとめる
+  const joined = match[1].replace(/^(\w+):[ \t]*[>|][-+]?[ \t]*\r?\n((?:[ \t]+.*(?:\r?\n|$))+)/gm, (_, k, v) => `${k}: ${v.trim().replace(/\s*\r?\n\s*/g, ' ')}\n`);
+  for (const line of joined.split(/\r?\n/)) {
     const colonIdx = line.indexOf(':');
     if (colonIdx === -1) continue;
     const key = line.slice(0, colonIdx).trim();

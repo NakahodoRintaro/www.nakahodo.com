@@ -2,5 +2,13 @@
   "blogSidebarTitle": {
     "message": "All Posts",
     "description": "Blog sidebar title"
+  },
+  "title": {
+    "message": "All posts — AI, Azure, engineering and music",
+    "description": "Blog title"
+  },
+  "description": {
+    "message": "All posts by Rintaro Nakahodo on Azure, RAG, AI agents, security, Docusaurus and Kontakt/KSP, written from hands-on work.",
+    "description": "Blog description"
   }
 }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://nakahodo.com/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nakahodo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nakahodo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nakahodo.com/"/>
+    <image:image><image:loc>https://nakahodo.com/img/og-home.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nakahodo.com/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nakahodo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nakahodo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nakahodo.com/"/>
+  </url>
+  <url>
+    <loc>https://nakahodo.com/cm/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://nakahodo.com/cm/og.jpg</video:thumbnail_loc>
+      <video:title>Make future astronomy. — 仲程 凜太朗 ブランドムービー</video:title>
+      <video:description>仲程 凜太朗（Rintaro Nakahodo）の42秒のブランドムービー。星から粒子へ、コードへ。そして、体を持った知能へ。</video:description>
+      <video:content_loc>https://nakahodo.com/cm/cm.mp4</video:content_loc>
+      <video:duration>42</video:duration>
+      <video:publication_date>2026-12-24T02:10:00+09:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

@@ -7,12 +7,14 @@
     "message": "GitHub",
     "description": "Footer link label"
   },
-  "link.label.Twitter": {
-    "message": "Twitter",
-    "description": "Footer link label"
-  },
   "link.label.LinkedIn": {
     "message": "LinkedIn",
     "description": "Footer link label"
+  },
+  "link.label.X": {
+    "message": "X"
+  },
+  "link.label.Film": {
+    "message": "Film"
   }
 }

@@ -42,7 +42,8 @@ const TEXT = {
     postCount: (n: number) => `${n} 記事`,
     seeAllIn: (label: string) => `${label} の記事をすべて見る`,
     updated: (y: number, m: number, d: number) => `${y}/${m}/${d} 更新`,
-    description: 'NLP · Engineering · Game · Music · Life',
+    title: 'AI・Azure・自然言語処理・ゲーム制作の技術ブログ',
+    description: '仲程 凜太朗（Rintaro Nakahodo）の技術ブログ。富士通のFDEとして取り組むAzure、RAG、AIエージェントの話から、ゲーム制作、音楽制作、開発の記録まで。',
   },
   en: {
     recent: 'Latest Posts',
@@ -54,6 +55,7 @@ const TEXT = {
     postCount: (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`,
     seeAllIn: (label: string) => `View all ${label} posts`,
     updated: (y: number, m: number, d: number) => `Updated ${y}/${m}/${d}`,
+    title: 'Tech blog on AI, Azure, NLP and game development',
     description: 'English edition of the blog by Rintaro Nakahodo — NLP, engineering, game development, music and life.',
   },
 } as const;
@@ -86,8 +88,9 @@ function CategorySection({ cat, posts, locale }: { cat: typeof CATEGORIES[0]; po
         </span>
       </button>
 
-      {open && (
-        <div className={styles.postListWrap}>
+      {/* 閉じていてもリンクはHTMLに残し、検索エンジンが記事をたどれるようにする */}
+      {(
+        <div className={styles.postListWrap} hidden={!open}>
           {posts.length === 0 ? (
             <p className={styles.emptyNote}>{t.noPosts}</p>
           ) : (
@@ -151,7 +154,7 @@ export default function Home(): React.JSX.Element {
 
   return (
     <Layout
-      title="Rintaro Nakahodo Blog"
+      title={t.title}
       description={t.description}
     >
       <div className={styles.page}>
@@ -271,8 +274,6 @@ export default function Home(): React.JSX.Element {
               </a>
               <a
                 href="https://nakahodo.com"
-                target="_blank"
-                rel="noopener noreferrer"
                 className={styles.profileLink}
               >
                 Portfolio

@@ -1,0 +1,34 @@
+nlp:
+  label: NLP
+  description: "Research and implementation notes on natural language processing."
+  permalink: /nlp
+
+ai:
+  label: AI
+  description: "Putting generative AI to work: Azure AI Foundry, RAG, AI agents and MCP."
+  permalink: /ai
+
+engineering:
+  label: Engineering
+  description: "Lessons from building with Azure, AWS, Kubernetes, Docusaurus and GitHub Actions."
+  permalink: /engineering
+
+research:
+  label: Research
+  description: "Research notes."
+  permalink: /research
+
+game:
+  label: Game
+  description: "Notes on making games."
+  permalink: /game
+
+life:
+  label: Life
+  description: "Everyday notes and thoughts."
+  permalink: /life
+
+Music:
+  label: Music
+  description: "Music production: Kontakt, KSP scripting and building instruments."
+  permalink: /Music

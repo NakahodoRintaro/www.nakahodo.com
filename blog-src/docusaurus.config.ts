@@ -18,11 +18,19 @@ const remarkLineNumbers = () => (tree: any) => {
 };
 
 const config: Config = {
-  title: 'Rintaro Nakahodo | Blog',
+  title: 'Rintaro Nakahodo Blog',
   headTags: [
     {
       tagName: 'link',
-      attributes: { rel: 'apple-touch-icon', href: '/blog/img/apple-touch-icon.png' },
+      attributes: { rel: 'icon', type: 'image/svg+xml', href: '/img/favicon.svg?v=2' },
+    },
+    {
+      tagName: 'meta',
+      attributes: { name: 'robots', content: 'max-image-preview:large,max-snippet:-1,max-video-preview:-1' },
+    },
+    {
+      tagName: 'link',
+      attributes: { rel: 'apple-touch-icon', href: '/blog/img/apple-touch-icon.png?v=2' },
     },
     {
       tagName: 'link',
@@ -82,6 +90,11 @@ const config: Config = {
         docs: false,
         blog: {
           routeBasePath: '/posts',
+          blogTitle: '記事一覧 — AI・Azure・開発・音楽制作',
+          blogDescription:
+            '仲程 凜太朗（Rintaro Nakahodo）の技術ブログの記事一覧。Azure、RAG、AIエージェント、セキュリティ、Docusaurus、Kontakt/KSP など、手を動かして分かったことを書いています。',
+          // 記事の最終更新日を表示し、検索エンジンにも dateModified として伝える
+          showLastUpdateTime: true,
           showReadingTime: true,
           blogSidebarCount: 'ALL',
           blogSidebarTitle: '記事一覧',
@@ -89,7 +102,7 @@ const config: Config = {
           feedOptions: {
             type: ['rss', 'atom'],
             title: 'Rintaro Nakahodo Blog',
-            description: 'NLP · AI · Creator',
+            description: '仲程 凜太朗（Rintaro Nakahodo）の技術ブログ',
             copyright: `© ${new Date().getFullYear()} Rintaro Nakahodo`,
             xslt: true,
           },
@@ -101,6 +114,13 @@ const config: Config = {
           onUntruncatedBlogPosts: 'ignore',
         },
         pages: {},
+        // タグ一覧などの薄いページは載せず、更新日は記事の実際の更新日を使う
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/blog/**/tags/**', '/blog/**/archive/**', '/blog/**/authors/**', '/blog/**/page/**', '/blog/**/search/**'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -109,7 +129,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/rin_port.png',
+    image: 'img/ogp-blog.png',
     colorMode: {
       defaultMode: 'dark',
       disableSwitch: false,
@@ -140,8 +160,9 @@ const config: Config = {
           title: 'Links',
           items: [
             { label: 'Portfolio', href: 'https://nakahodo.com' },
+            { label: 'Film', href: 'https://nakahodo.com/cm/' },
             { label: 'GitHub', href: 'https://github.com/NakahodoRintaro' },
-            { label: 'Twitter', href: 'https://twitter.com/rin_88astro' },
+            { label: 'X', href: 'https://x.com/rin_88astro' },
             {
               label: 'LinkedIn',
               href: 'https://www.linkedin.com/in/rintaro-nakahodo-884305199',
