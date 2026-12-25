@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>仲程 凜太朗（Rintaro Nakahodo）｜3Dで見るプロフィール</title>
+<meta name="description" content="仲程 凜太朗の、もうひとつのホームページ。宇宙に浮かぶテレビの中へ飛び込み、ロボットが組み上がるのを見ながら、研究、ゲーム、仕事をたどれます。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://nakahodo.com/anothermypage/">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://nakahodo.com/anothermypage/">
+<meta property="og:title" content="Rintaro Nakahodo"><meta property="og:description" content="テレビの中へ飛び込む、3Dのホームページ。">
+<meta property="og:image" content="https://nakahodo.com/anothermypage/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@rin_88astro">
+<link rel="icon" href="/img/favicon.ico?v=2" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=2"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="preload" href="/cm/Archivo-Wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#body">本文へ</a>
+<canvas id="stage" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<video id="loop" muted loop playsinline preload="none" poster="loop.jpg" aria-hidden="true" tabindex="-1"></video>
+
+<header class="bar"><a class="home" href="#top" aria-label="Rintaro Nakahodo 先頭へ"><img src="/cm/symbol.svg" alt="" width="28" height="28"></a>
+<nav aria-label="ページ内"><a href="#body">人物</a><a href="#works">作品</a><a href="#awards">受賞</a><a href="#career">経歴</a><a href="#contact">連絡先</a></nav></header>
+
+<main>
+<section id="top" class="ch hero" data-t="0" style="--h:260"><div class="pin">
+  <h1>Rintaro<br>Nakahodo</h1>
+  <div class="lead"><p>仲程 凜太朗。言葉を研究し、ゲームをつくり、生成AIを現場に届けるFDEです。</p>
+  <div class="row"><button type="button" class="btn sun" id="watch">音つきでCMを見る</button><button type="button" class="plain" id="motion" aria-pressed="false">動きを止める</button></div></div>
+</div></section>
+
+<section id="body" class="ch" data-t="1" style="--h:260"><div class="pin low"><h2>考える力に、体を。</h2><p>ばらばらの部品が、ひとつの体になる。研究、ゲーム、エンジニアリングも、ひとりの中でつながっています。</p></div></section>
+
+<section class="ch" data-t="2" style="--h:210"><div class="pin"><h2 class="vh">言葉</h2><div class="txt"><h3>物語は、波のかたちで読める。</h3><p>専門は自然言語処理。小説の展開を波形に変えて似た物語を探す「Story Signature」を、筆頭著者として発表しました。</p><p><a href="https://ieeexplore.ieee.org/document/9310942" target="_blank" rel="noopener">論文 Linguistic Duality（IEEE）</a></p></div></div></section>
+
+<section class="ch" data-t="3" style="--h:210"><div class="pin"><h2 class="vh">遊び</h2><div class="txt"><h3>遊ぶ側から、つくる側へ。</h3><p>幼いころからゲームに夢中でした。VRゲーム「DYSCHRONIA: Chronos Alternate」のアシスタントディレクター、「星桜学園」シリーズのプロデュースと脚本を手がけています。</p><p><a href="#films">映像を見る</a></p></div></div></section>
+
+<section class="ch" data-t="4" style="--h:210"><div class="pin"><h2 class="vh">現場</h2><div class="txt"><h3>動くところまで、一緒につくる。</h3><p>富士通のFDEとして、生成AIを企業に導入しています。画面からバックエンド、インフラまでを担当します。</p><p><a href="https://note.com/fujitsu_pr/n/nca4b44672798" target="_blank" rel="noopener">富士通広報noteのインタビュー</a></p></div></div></section>
+
+<section class="ch" data-t="5" style="--h:190"><div class="pin mid"><p class="say">技術と楽しさの物語を、世界へ。</p></div></section>
+
+<section id="works" class="ch works" data-t="6" style="--h:560"><div class="pin"><h2>作品</h2><div class="list"><article class="work on" data-img="/img/port01.webp"><h3>Story Signature</h3><p>小説の展開を波形としてとらえ、似た物語を探すシステム。筆頭著者としてDEIM2020で発表し、オンラインプレゼンテーション賞を受けました。</p><a class="btn" href="https://proceedings-of-deim.github.io/DEIM2020/papers/A7-3.pdf" target="_blank" rel="noopener">論文を読む（PDF）</a><img src="/img/port01.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port05-968.webp"><h3>Mosquito Interaction</h3><p>スプレーで蚊を退治するUnityのVRゲーム。蚊に刺された感覚の再現に挑みました。</p><a class="btn" href="https://unityroom.com/games/mosquito_challenge" target="_blank" rel="noopener">UnityRoomで遊ぶ</a><img src="/img/port05-968.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port03.webp"><h3>萩原雪歩の穴掘り大作戦</h3><p>同人サークルFratinoの第一作。編曲、プログラム、シナリオを担当しました。</p><a class="btn" href="https://twitter.com/myFratino/status/1210639366155980800?s=20" target="_blank" rel="noopener">紹介ポストを見る</a><img src="/img/port03.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port02.webp"><h3>Recommend Hat</h3><p>顔の特徴をもとに、似合う帽子を提案するWebアプリ。バックエンドとWebアプリを開発しました。</p><a class="btn" href="https://ds-pj.musashino-u.ac.jp/RH" target="_blank" rel="noopener">プロジェクトを見る</a><img src="/img/port02.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port04-1025.webp"><h3>小説のデータ分析に1年生から挑戦</h3><p>AIメディアAINOWのインタビュー。データサイエンス研究の未来について話しました。</p><a class="btn" href="https://ainow.ai/2020/04/06/193252/" target="_blank" rel="noopener">記事を読む</a><img src="/img/port04-1025.webp" alt="" loading="lazy"></article></div><div id="chs" role="group" aria-label="チャンネル"><button type="button" data-i="0" aria-label="チャンネル1 Story Signature">1</button><button type="button" data-i="1" aria-label="チャンネル2 Mosquito Interaction">2</button><button type="button" data-i="2" aria-label="チャンネル3 萩原雪歩の穴掘り大作戦">3</button><button type="button" data-i="3" aria-label="チャンネル4 Recommend Hat">4</button><button type="button" data-i="4" aria-label="チャンネル5 小説のデータ分析に1年生から挑戦">5</button></div></div></section>
+
+<div class="solid" data-t="6.5" data-cover>
+<section id="films" class="films"><div class="in"><h2>音楽とゲームの映像</h2><ul><li><button type="button" class="vid" data-yt="Nixg9mjsVRY" data-title="春が手を振る feat.ななひら"><img src="https://i.ytimg.com/vi/Nixg9mjsVRY/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><b>春が手を振る feat.ななひら</b><span>Fratino 星桜学園。Produce、Director、Scenario</span></button></li><li><button type="button" class="vid" data-yt="5eJqX00uLYg" data-title="「はじまりの予感」劇伴PV"><img src="https://i.ytimg.com/vi/5eJqX00uLYg/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><b>「はじまりの予感」劇伴PV</b><span>Fratino 星桜学園。Produce、Music Director</span></button></li><li><button type="button" class="vid" data-yt="HAMhe3GoLZc" data-title="吸血鬼の花嫁 The Novel Game"><img src="https://i.ytimg.com/vi/HAMhe3GoLZc/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><b>吸血鬼の花嫁 The Novel Game</b><span>オープニングテーマ「ウィステリア」。Sound Assistant Director</span></button></li><li><button type="button" class="vid" data-yt="uQZH6bmOz64" data-title="DYSCHRONIA: Chronos Alternate"><img src="https://i.ytimg.com/vi/uQZH6bmOz64/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><b>DYSCHRONIA: Chronos Alternate</b><span>MyDearest。Assistant Director</span></button></li></ul></div></section>
+
+<section id="awards" class="awards"><div class="in"><h2>3年連続で受賞</h2><p class="years"><a href="https://www.microsoft.com/ja-jp/events/jp-tpeaward2024" target="_blank" rel="noopener">2024</a><a href="https://www.microsoft.com/ja-jp/events/jp-tpeaward2025#tab-azure-data-ai" target="_blank" rel="noopener">2025</a><a href="https://www.microsoft.com/ja-jp/area/events/jp-tpeaward2026#tabs1-2" target="_blank" rel="noopener">2026</a></p><p>Microsoft Top Partner Engineer Award（AI）</p>
+<ul class="more"><li><b>GDL Award</b>VRインタラクションの研究、2021年</li><li><b>DEIM2020 オンラインプレゼンテーション賞</b>Story Signature、2020年</li><li><b>AINOW Award</b>2020年</li></ul></div></section>
+
+<section id="career" class="career"><div class="in"><h2>経歴</h2><ol><li><time>2024.4</time><div><b>富士通</b><strong>FDE</strong><p>生成AIのアプリケーションエンジニアとして、フロントエンド、バックエンド、インフラを担当。</p></div></li><li><time>2021.9</time><div><b>MyDearest</b><strong>ゲーム事業（インターン）</strong><p>DYSCHRONIA: Chronos Alternateのリサーチ、記事制作、キャラクター設定、SNS、PR。</p></div></li><li><time>2020.10</time><div><b>QUICK</b><strong>データサイエンティスト（インターン）</strong><p>金融・経済情報を用いたデータサイエンス。2020年12月まで。</p></div></li><li><time>2020.4</time><div><b>メディアトラスト</b><strong>データサイエンティスト（インターン）</strong><p>機械学習によるドキュメント分析。2024年4月まで。</p></div></li><li><time>2019</time><div><b>Fratino</b><strong>プロデューサー</strong><p>ゲームと音楽のサークル。星桜学園シリーズを制作。</p></div></li></ol><p class="edu">武蔵野大学 データサイエンス学部（2022年まで）。北海道出身。</p><p><a href="/#experience">受賞、論文、メディア掲載をすべて見る</a></p></div></section>
+
+<section class="blog"><div class="in"><h2>ブログ</h2><ul><li><a href="/blog/posts/2026/04/30/kontakt-ksp-fretless-bass/"><time datetime="2026-04-30">2026.04.30</time><b>既存ベース音源をKSPスクリプトでコントロールするプラグインを作った</b></a></li><li><a href="/blog/posts/2026/04/19/ci-artifact-conflict/"><time datetime="2026-04-19">2026.04.19</time><b>GitHub Actionsとblog/の競合を根本解決した</b></a></li><li><a href="/blog/posts/2026/04/08/nvidia-rag-blueprint-aks/"><time datetime="2026-04-08">2026.04.08</time><b>NVIDIA RAG BlueprintをAKSに乗せてみた</b></a></li></ul><p><a href="/blog/">すべての記事を見る</a></p></div></section>
+</div>
+
+<section id="contact" class="end" data-t="7" data-last><div class="in"><h2>Make future<br>astronomy.</h2><ul><li><a href="https://x.com/rin_88astro" target="_blank" rel="noopener">X</a></li><li><a href="https://www.linkedin.com/in/rintaro-nakahodo-884305199" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/NakahodoRintaro" target="_blank" rel="noopener">GitHub</a></li><li><a href="/">いつものホームページ</a></li></ul>
+<footer><p>© 2026 Rintaro Nakahodo</p><p>ロボットの3Dモデル（Robonaut 2）と、映像の月・火星・地球：NASA。NASAによる推奨や協賛を示すものではありません。</p></footer></div></section>
+</main>
+
+<dialog id="film" aria-label="動画"><div id="slot"></div><div class="row"><p id="cap"></p><button type="button" class="btn" id="close">閉じる</button></div></dialog>
+<script>
+{
+  const d = document.getElementById('film'), slot = document.getElementById('slot'), cap = document.getElementById('cap');
+  const open = (el, text) => { slot.replaceChildren(el); cap.textContent = text; d.showModal(); document.dispatchEvent(new Event('film')); };
+  document.getElementById('watch').onclick = () => { const v = Object.assign(document.createElement('video'), { src: '/cm/cm.mp4?v=3', poster: '/cm/poster.jpg?v=3', controls: true, playsInline: true }); open(v, '42秒。強い光の点滅や、速い切り替わりがあります。'); v.play().catch(() => {}); };
+  document.querySelectorAll('.vid').forEach(b => b.onclick = () => { const f = Object.assign(document.createElement('iframe'), { src: 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0', title: b.dataset.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' }); open(f, b.dataset.title); });
+  document.getElementById('close').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => { slot.replaceChildren(); document.dispatchEvent(new Event('film')); };
+  const links = [...document.querySelectorAll('.bar nav a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => { let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) k = i; }); links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const y = document.querySelector('.solid').getBoundingClientRect(); document.querySelector('.bar').classList.toggle('on', y.top < 60 && y.bottom > 60); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
+</script>
+</body>
+</html>
