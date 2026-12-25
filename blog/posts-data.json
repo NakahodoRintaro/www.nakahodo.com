@@ -192,6 +192,16 @@
       "description": "Got a Google Search Console alert about \"Alternate page with proper canonical tag\". The root cause was a mismatch between GitHub Pages' trailing-slash redirects and the canonical URLs Docusaurus generates. One line — trailingSlash: true — fixes it."
     },
     {
+      "title": "Running the NVIDIA RAG Blueprint on AKS — What One Helm Command Taught Me",
+      "date": "2026-04-08",
+      "permalink": "/blog/en/posts/2026/04/08/nvidia-rag-blueprint-aks/",
+      "tags": [
+        "engineering",
+        "ai"
+      ],
+      "description": "Notes from a hands-on session deploying the NVIDIA RAG Blueprint on Azure Kubernetes Service: how the RAG pipeline is put together, what the GPU Operator does, how multimodal ingestion works, and why OCR is still needed after chart detection."
+    },
+    {
       "title": "Turning Book Knowledge into Copilot Agent Skills — System Design Principles Edition",
       "date": "2026-04-03",
       "permalink": "/blog/en/posts/2026/04/03/copilot-agent-skills-ddd/",

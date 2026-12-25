@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunknakahodo_blog=globalThis.webpackChunknakahodo_blog||[]).push([[1903],{1912(o){o.exports=JSON.parse('{"blogBasePath":"/blog/en/posts","blogTitle":"\u8a18\u4e8b\u4e00\u89a7 \u2014 AI\u30fbAzure\u30fb\u958b\u767a\u30fb\u97f3\u697d\u5236\u4f5c","authorsListPath":"/blog/en/posts/authors"}')}}]);
