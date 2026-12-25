@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@rin_88astro">
 <link rel="icon" href="/img/favicon.ico?v=2" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=2"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preload" href="/cm/Archivo-Wide.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#body">本文へ</a>
@@ -42,6 +42,9 @@
 
 <section class="ch" data-t="5" style="--h:190"><div class="pin mid"><p class="say">技術と楽しさの物語を、世界へ。</p></div></section>
 
+<section id="movie" class="ch movie" data-t="5.5" data-cover style="--h:270"><div class="pin"><h2 class="vh">The Next World</h2>
+  <div class="frame"><video id="mv" muted loop playsinline preload="none" poster="film.jpg" aria-label="CM「The Next World」。55秒、英語の歌入り"></video><button type="button" id="mvplay"><span class="btn sun">音つきで再生する</span><small>55秒。歌が流れます。強い光の点滅や、速い切り替わりがあります。</small></button></div></div></section>
+
 <section id="works" class="ch works" data-t="6" style="--h:560"><div class="pin"><h2>作品</h2><div class="list"><article class="work on" data-img="/img/port01.webp"><h3>Story Signature</h3><p>小説の展開を波形としてとらえ、似た物語を探すシステム。筆頭著者としてDEIM2020で発表し、オンラインプレゼンテーション賞を受けました。</p><a class="btn" href="https://proceedings-of-deim.github.io/DEIM2020/papers/A7-3.pdf" target="_blank" rel="noopener">論文を読む（PDF）</a><img src="/img/port01.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port05-968.webp"><h3>Mosquito Interaction</h3><p>スプレーで蚊を退治するUnityのVRゲーム。蚊に刺された感覚の再現に挑みました。</p><a class="btn" href="https://unityroom.com/games/mosquito_challenge" target="_blank" rel="noopener">UnityRoomで遊ぶ</a><img src="/img/port05-968.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port03.webp"><h3>萩原雪歩の穴掘り大作戦</h3><p>同人サークルFratinoの第一作。編曲、プログラム、シナリオを担当しました。</p><a class="btn" href="https://twitter.com/myFratino/status/1210639366155980800?s=20" target="_blank" rel="noopener">紹介ポストを見る</a><img src="/img/port03.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port02.webp"><h3>Recommend Hat</h3><p>顔の特徴をもとに、似合う帽子を提案するWebアプリ。バックエンドとWebアプリを開発しました。</p><a class="btn" href="https://ds-pj.musashino-u.ac.jp/RH" target="_blank" rel="noopener">プロジェクトを見る</a><img src="/img/port02.webp" alt="" loading="lazy"></article><article class="work" data-img="/img/port04-1025.webp"><h3>小説のデータ分析に1年生から挑戦</h3><p>AIメディアAINOWのインタビュー。データサイエンス研究の未来について話しました。</p><a class="btn" href="https://ainow.ai/2020/04/06/193252/" target="_blank" rel="noopener">記事を読む</a><img src="/img/port04-1025.webp" alt="" loading="lazy"></article></div><div id="chs" role="group" aria-label="チャンネル"><button type="button" data-i="0" aria-label="チャンネル1 Story Signature">1</button><button type="button" data-i="1" aria-label="チャンネル2 Mosquito Interaction">2</button><button type="button" data-i="2" aria-label="チャンネル3 萩原雪歩の穴掘り大作戦">3</button><button type="button" data-i="3" aria-label="チャンネル4 Recommend Hat">4</button><button type="button" data-i="4" aria-label="チャンネル5 小説のデータ分析に1年生から挑戦">5</button></div></div></section>
 
 <div class="solid" data-t="6.5" data-cover>
@@ -67,6 +70,16 @@
   document.getElementById('watch').onclick = () => { const v = Object.assign(document.createElement('video'), { src: '/cm/cm.mp4?v=3', poster: '/cm/poster.jpg?v=3', controls: true, playsInline: true }); open(v, '42秒。強い光の点滅や、速い切り替わりがあります。'); v.play().catch(() => {}); };
   document.querySelectorAll('.vid').forEach(b => b.onclick = () => { const f = Object.assign(document.createElement('iframe'), { src: 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0', title: b.dataset.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' }); open(f, b.dataset.title); });
   document.getElementById('close').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => { slot.replaceChildren(); document.dispatchEvent(new Event('film')); };
+  // 途中の本編: スクロールで広がる。押すまでは無音の予告、押したら本編を音つきで
+  const sec = document.getElementById('movie'), mv = document.getElementById('mv'), mp = document.getElementById('mvplay'), still = document.getElementById('motion'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let full = false;
+  const teaser = on => { if (full) return; if (on && still.getAttribute('aria-pressed') !== 'true' && !rm) { if (!mv.getAttribute('src')) mv.src = 'loop.mp4'; mv.play().catch(() => {}); } else mv.pause(); };
+  const grow = () => { const b = sec.getBoundingClientRect(), k = rm ? 1 : Math.min(1, Math.max(0, (innerHeight * .55 - b.top) / (innerHeight * 1.25))); sec.style.setProperty('--k', (k * k * (3 - 2 * k)).toFixed(4)); };
+  const bar = () => document.documentElement.classList.toggle('watching', full && !mv.paused && seenNow);
+  let seenNow = false; new IntersectionObserver(([e]) => { seenNow = e.isIntersecting; if (full) { if (!seenNow) mv.pause(); } else teaser(seenNow); bar(); }, { threshold: .15 }).observe(mv);
+  mp.onclick = () => { full = true; mp.hidden = true; mv.loop = false; mv.muted = false; mv.controls = true; mv.src = 'film.mp4'; mv.play().catch(() => {}); mv.focus({ preventScroll: true }); const b = sec.getBoundingClientRect(); if (b.top > -innerHeight * .7) scrollTo({ top: scrollY + b.top + innerHeight * .8, behavior: rm ? 'auto' : 'smooth' }); };
+  mv.onplay = mv.onpause = bar; mv.onended = () => { mv.controls = false; mp.querySelector('span').textContent = 'もう一度見る'; mp.hidden = false; bar(); };
+  still.addEventListener('click', () => setTimeout(() => teaser(seenNow)));
+  addEventListener('scroll', grow, { passive: true }); addEventListener('resize', grow); grow();
   const links = [...document.querySelectorAll('.bar nav a')], secs = links.map(a => document.querySelector(a.hash));
   const mark = () => { let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) k = i; }); links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const y = document.querySelector('.solid').getBoundingClientRect(); document.querySelector('.bar').classList.toggle('on', y.top < 60 && y.bottom > 60); };
   addEventListener('scroll', mark, { passive: true }); mark();

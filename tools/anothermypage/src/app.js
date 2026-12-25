@@ -1,4 +1,5 @@
 // nakahodo.com/anothermypage/ の3D。ページのスクロール位置を時刻 T に変えて、1つの舞台を動かす
+// 5と6の間に、CM本編の区画(3Dは隠れる)がある
 // T: 0 テレビ → 1 部品が集まる → 2 言葉 → 3 遊び → 4 現場 → 5 全身 → 6 作品のテレビ → 7 ロゴ
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -171,7 +172,7 @@ function start() {
     const dt = Math.min(.05, (now - last) / 1000); last = now; if (!chs.length || document.hidden) return;
     const y = scrollY; if (sm < 0 || calm || Math.abs(y - sm) > H * 3) sm = y; else sm += (y - sm) * (1 - Math.exp(-dt * 11)); if (Math.abs(y - sm) > .3) ask(); else sm = y;
     px += (mx - px) * (1 - Math.exp(-dt * 5)); py += (my - py) * (1 - Math.exp(-dt * 5));
-    const [c, id, p] = where(), hidden = c.cover && sm > c.top + 4; if (hidden !== !vis) { vis = !hidden; canvas.style.visibility = vis ? '' : 'hidden'; }
+    const [c, id, p] = where(), hidden = c.cover && sm > c.top + 4; if (hidden !== !vis) { vis = !hidden; canvas.style.visibility = vis ? '' : 'hidden'; if (!vis) css('--say', 0); }
     playing(id === 0 && vis); if (!vis) return; if (!moving && !dirty) return; dirty = Math.max(0, dirty - 1);
     const t = moving ? (now - born) / 1000 : 3; draw(id + (id < 6 ? p : 0), id, p, t);
     if (moving && dt > .001) { slow = mix(slow, dt, .05); if (++seen > 90 && slow > .03 && dpr > 1) { dpr = Math.max(1, dpr * .8); seen = 0; gl.setPixelRatio(dpr); } }
@@ -193,7 +194,7 @@ function start() {
     }
     if (inBot) {
       const [cp, ct, sx, sy] = lerpK(T), far = tall ? 1.55 + .5 * seg(T, 2.85, 3.2) - .35 * seg(T, 4.9, 5.4) : 1; cam.position.set(...cp.map((v, i) => ct[i] + (v - ct[i]) * far)); const sway = moving ? 1 : 0; cam.position.x += px * .16 + Math.sin(t * .35) * .04 * sway; cam.position.y -= py * .08; v3.set(...ct); const dist = cam.position.distanceTo(v3); cam.lookAt(v3);
-      const dx = tall ? 0 : sx, dy = tall ? sy * (1 + .35 * seg(T, 1.9, 2.1) * (1 - seg(T, 4.9, 5.1))) : 0, vh = place(1, dx, dy), scale = 1; veil = Math.max(1 - seg(T, 1, 1.09), seg(T, 5.94, 6));
+      const dx = tall ? 0 : sx, dy = tall ? sy * (1 + .35 * seg(T, 1.9, 2.1) * (1 - seg(T, 4.9, 5.1))) : 0, vh = place(1, dx, dy), scale = 1; veil = Math.max(1 - seg(T, 1, 1.09), seg(T, 5.72, 6));
       if (botReady) { const e = 1 - io(seg(T, 1.14, 1.8)); pose(e, ...(([h, l, r, lid]) => [h, l, r, lid])(poseAt(T))); bot.rotation.y = e * (.5 + t * .04 * 0) - e * 1.1 + Math.sin(t * .4) * .015 * sway; bot.position.y = Math.sin(t * .8) * .012 * sway; }
       mats.BlueLights.emissiveIntensity = .25 + 1.1 * seg(T, 1.78, 1.95) * (1 + .2 * Math.sin(t * 2.4) * sway);
       big.forEach((w, i) => { const q = T - 2 - i, a = seg(q, -.02, .2) * (1 - seg(q, .86, 1.0)); if (a <= 0) return; const D = dist + (i === 0 ? .85 : 1.25), h = 2 * D * Math.tan(cam.fov * D2R / 2), fs = tall ? h * A * .4 : Math.min(h * A * .225, h * .42); w.visible = true; w.scale.setScalar(fs); w.position.set((tall ? 0 : dx * .15 - dx) * h * A * 0 + (tall ? 0 : .02 * h * A) + (.5 - q) * .1 * h * A, -fs * .36 + (tall ? .11 : .13) * h, -D); w.rotation.y = (q - .5) * -.55 + px * .1; w.children.forEach((m, j) => { const u = out(cl(a * 1.25 - j * .25)); m.scale.setScalar(Math.max(.001, u)); m.rotation.y = (1 - u) * 1.6; }); });
@@ -210,7 +211,7 @@ function start() {
     if (id === 7) {                                  // ロゴ
       const d = 6, h = 2 * d * Math.tan(16 * D2R); cam.position.set(0, 0, d); cam.rotation.set(0, 0, 0); place(1, 0, 0); const s = tall ? Math.min(h * A * .3, h * .15) : h * .27; logo.scale.setScalar(s * mix(.6, 1, out(p))); logo.position.set(tall ? 0 : h * A * .24, tall ? h * .22 : 0, 0); logo.rotation.set(py * .3, mix(-2.6, 0, out(p)) + px * .6 + Math.sin(t * .6) * .35, 0); stars.rotation.set(0, 0, t * .02);
     }
-    $('#veil').style.opacity = veil; css('--hero', 1 - seg(T, .22, .42)); css('--say', seg(T, 5.12, 5.3) * (1 - seg(T, 5.55, 5.72))); css('--works', id < 6 ? 0 : 1 - veil); gl.render(scene, cam);
+    $('#veil').style.opacity = veil; css('--hero', 1 - seg(T, .22, .42)); css('--say', id !== 5 ? 0 : seg(T, 5.12, 5.3) * (1 - seg(T, 5.55, 5.72))); css('--works', id < 6 ? 0 : 1 - veil); gl.render(scene, cam);
   }
   let picsAsked = false; const loadPics = () => { if (picsAsked) return; picsAsked = true; works.forEach((e, i) => pics[i] = tex(e.dataset.img, 0)); };
 
